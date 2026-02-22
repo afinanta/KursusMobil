@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DrivePro - Premium Driving Course</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f6fb;
+    color:#222;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    position:fixed;
+    width:100%;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+nav h2{
+    color:#0d6efd;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#0d6efd;
+}
+
+/* ===== MOBILE MENU ===== */
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 20px;
+    color:white;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:linear-gradient(45deg,#0d6efd,#3d8bfd);
+    color:white;
+    padding:14px 30px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    display:inline-block;
+}
+
+/* ===== SECTION ===== */
+section{
+    padding:90px 60px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    color:#0d6efd;
+    font-size:32px;
+}
+
+/* ===== ABOUT ===== */
+.about{
+    display:flex;
+    gap:40px;
+    align-items:center;
+}
+
+.about img{
+    width:400px;
+    border-radius:15px;
+}
+
+.about-text{
+    flex:1;
+    line-height:1.8;
+}
+
+/* ===== SERVICES ===== */
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+    text-align:center;
+}
+
+/* ===== ADVANTAGES ===== */
+.advantages{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.adv-box{
+    background:#0d6efd;
+    color:white;
+    padding:35px;
+    border-radius:12px;
+    text-align:center;
+}
+
+/* ===== CONTACT ===== */
+.contact{
+    text-align:center;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#0d6efd;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* ========================= */
+/* ===== RESPONSIVE HP ===== */
+/* ========================= */
+
+@media(max-width:992px){
+    section{
+        padding:80px 30px;
+    }
+}
+
+@media(max-width:768px){
+
+    nav{
+        padding:15px 20px;
+    }
+
+    nav ul{
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:white;
+        flex-direction:column;
+        text-align:center;
+        gap:20px;
+        padding:20px 0;
+        display:none;
+    }
+
+    nav ul.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .hero{
+        height:auto;
+        padding:120px 20px 80px 20px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    section{
+        padding:70px 20px;
+    }
+
+    .about{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .about img{
+        width:100%;
+        max-width:350px;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+    .adv-box{
+        padding:25px;
+    }
+}
+
+@media(max-width:480px){
+    .hero h1{
+        font-size:24px;
+    }
+
+    .section-title h2{
+        font-size:24px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+    <h2>Pro Nyetir</h2>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <ul id="menu">
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#services">Paket</a></li>
+        <li><a href="#advantages">Keunggulan</a></li>
+        <li><a href="#contact">Kontak</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <div>
+        <h1>Kursus Mengemudi Profesional & Aman</h1>
+        <p>Belajar mengemudi dari nol hingga mahir bersama instruktur berpengalaman.</p>
+        <a href="#contact" class="btn">Daftar Sekarang</a>
+    </div>
+</div>
+
+<section id="about">
+    <div class="section-title">
+        <h2>Tentang Kami</h2>
+    </div>
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027">
+        <div class="about-text">
+            Pro Nyetir adalah lembaga kursus mengemudi profesional dengan metode modern
+            dan kendaraan terbaru untuk memastikan Anda menjadi pengemudi yang percaya diri.
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <div class="section-title">
+        <h2>Paket Kursus</h2>
+    </div>
+    <div class="services">
+        <div class="card">
+            <h3>Paket Pemula</h3>
+            <p>5x pertemuan dasar</p>
+            <strong>Rp 600.000</strong>
+        </div>
+        <div class="card">
+            <h3>Paket Standar</h3>
+            <p>8x pertemuan jalan raya</p>
+            <strong>Rp 900.000</strong>
+        </div>
+        <div class="card">
+            <h3>Paket Mahir</h3>
+            <p>12x pertemuan lengkap</p>
+            <strong>Rp 1.200.000</strong>
+        </div>
+    </div>
+</section>
+
+<section id="advantages">
+    <div class="section-title">
+        <h2>Keunggulan Kami</h2>
+    </div>
+    <div class="advantages">
+        <div class="adv-box">Instruktur Profesional</div>
+        <div class="adv-box">Manual & Matic</div>
+        <div class="adv-box">Jadwal Fleksibel</div>
+        <div class="adv-box">Area Luas</div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <div class="section-title">
+        <h2>Hubungi Kami</h2>
+    </div>
+    <p>WhatsApp:</p>
+    <p> Jawa Timur</p>
+    <br>
+    <a class="btn" href="https://wa.me/">Chat WhatsApp</a>
+</section>
+
+<footer>
+    © 2026 Pro Nyetir
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
